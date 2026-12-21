@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore an illustrative residential renovation concept. A public demonstration of URBNinfill Reno.">
+<title>URBNinfill Reno | Public demonstration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><div class="logo" aria-hidden="true">U+</div><div><strong>URBN<span>infill</span></strong><small>RENO / PROJECT STUDIO</small></div></div><span class="version">PUBLIC DEMO</span></header>
+<main>
+<section class="intro"><div><p class="kicker">RESIDENTIAL RENOVATION</p><h1>What could your home become?</h1><p>Explore a basement finish or an exterior basement access concept in three simple steps.</p></div><aside>Illustrative experience only. No live property lookup, engineering, or permit decisions.</aside></section>
+<nav class="progress" aria-label="Project steps">
+<button type="button" data-step="1" class="active" aria-current="step"><span>1</span> Choose home</button><button type="button" data-step="2"><span>2</span> Select project</button><button type="button" data-step="3"><span>3</span> Review concept</button>
+</nav>
+<div class="workspace">
+<section id="step1" class="panel step">
+<p class="kicker">STEP 1</p><h2>Choose an example home</h2><p>Start with a fictional property, then adjust the measurements if you wish. Do not enter actual property or personal information.</p>
+<div class="choices">
+<button type="button" class="choice selected" data-width="30" data-depth="32" aria-pressed="true"><strong>Standard ranch</strong><small>30 × 32 ft · 960 SF</small></button>
+<button type="button" class="choice" data-width="24" data-depth="30" aria-pressed="false"><strong>Compact ranch</strong><small>24 × 30 ft · 720 SF</small></button>
+<button type="button" class="choice" data-width="30" data-depth="40" aria-pressed="false"><strong>Large ranch</strong><small>30 × 40 ft · 1,200 SF</small></button>
+</div>
+<div class="fields"><label>Basement width (ft)<input type="number" id="width" min="15" max="80" step="1" value="30"></label><label>Basement depth (ft)<input type="number" id="depth" min="15" max="80" step="1" value="32"></label></div>
+<div class="nextrow"><button type="button" class="primary" data-next="2">Continue</button></div>
+</section>
+<section id="step2" class="panel step" hidden>
+<p class="kicker">STEP 2</p><h2>What would you like to build?</h2>
+<div class="choices modes">
+<button type="button" class="choice selected" id="finish" aria-pressed="true"><strong>Basement finish</strong><small>Explore a residential room program.</small></button>
+<button type="button" class="choice" id="access" aria-pressed="false"><strong>Exterior access</strong><small>Explore a door and exterior areaway.</small></button>
+</div>
+<div id="finishFields">
+<label>Room program<select id="program"><option value="rec">Recreation and storage</option><option value="guest">Guest room and recreation</option><option value="two">Two bedrooms and recreation</option></select></label>
+<label class="check"><input type="checkbox" id="bath" checked> Include bathroom concept</label></div>
+<div id="accessFields" hidden><div class="fields"><label>Areaway width (ft)<input id="areaw" type="number" min="3" max="20" step="1" value="6"></label><label>Areaway projection (ft)<input id="areap" type="number" min="3" max="30" step="1" value="10"></label></div><label>Location<select id="wall"><option>Rear wall</option><option>Left wall</option><option>Right wall</option></select></label></div>
+<div class="nextrow"><button type="button" class="secondary" data-next="1">Back</button><button type="button" class="primary" data-next="3">Review concept</button></div>
+</section>
+<section id="step3" class="panel step" hidden>
+<p class="kicker">STEP 3</p><h2>Your preliminary concept</h2><p>Review the illustrative room program or areaway, then download a one-page project brief.</p>
+<div class="summary"><div><small>Gross example area</small><strong id="summaryArea">960 SF</strong></div><div><small>Selected project</small><strong id="summaryMode">Basement finish</strong></div></div>
+<h3>What needs confirmation?</h3><ul id="checklist"></ul>
+<p class="note">These are general review topics, not a code-compliance result. Dimensions, site conditions and appropriate permits require professional verification.</p>
+<div class="nextrow"><button type="button" class="secondary" data-next="2">Back</button><button type="button" class="primary" id="brief">Download example brief</button></div>
+</section>
+<aside class="panel visual"><div class="visualhead"><div><p class="kicker">CONCEPT PREVIEW</p><h2 id="drawingTitle">Basement finish</h2></div><span class="status" id="area">960 SF</span></div>
+<div class="drawing" aria-label="Illustrative schematic"><div class="planbox" id="planbox">
+<div class="plan" id="plan"><div class="room mech">MECH. / STORAGE</div><div class="room rec">RECREATION</div><div class="room bed" id="bed" hidden>GUEST ROOM</div><div class="room bed" id="bed2" hidden>BEDROOM 2</div><div class="room bath" id="bathRoom">BATH</div></div><div id="well" class="well" hidden>AREAWAY</div></div><div class="dims" id="dims">30 ft × 32 ft</div>
+</div><p class="note">Schematic zones only. Not a measured layout, to-scale floor plan, or verified design.</p><div class="metric"><small id="metricLabel">Gross rectangular area</small><strong id="metricValue">960 SF</strong></div><div class="legend"><i></i> Existing example <i></i> Proposed concept</div></aside>
+</div>
+<section class="panel feedback"><h2>Help us improve Reno</h2><p>What would make this useful in your practice or project?</p><div class="fields"><label>Professional role<select id="role"><option>Architect / designer</option><option>Developer</option><option>Realtor</option><option>Builder / contractor</option><option>Homeowner</option><option>Other</option></select></label><label>How useful is this concept?<select id="rating"><option>Choose a rating</option><option>Very useful</option><option>Somewhat useful</option><option>Not yet useful</option></select></label></div><label>Feedback<textarea id="feedback" rows="4" maxlength="2000" placeholder="What worked? What is missing?"></textarea></label><button id="feedbackDownload" class="primary">Download feedback</button><p class="note">Send the downloaded file to the person who invited you. Nothing is automatically submitted or stored.</p></section>
+</main><footer>URBNinfill LLC · Public experience demonstration <span>Not for construction or permit submission</span></footer>
+<script src="demo.js"></script>
+</body>
+</html>
