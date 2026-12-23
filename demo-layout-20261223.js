@@ -1,0 +1,43 @@
+"use strict";
+// Public presentation only: elementary rectangle arithmetic and fictional schematic zones.
+const $=id=>document.getElementById(id);
+let step=1,mode="finish";
+const nf=new Intl.NumberFormat("en-US",{maximumFractionDigits:1});
+const sf=n=>nf.format(n)+" SF";
+const value=id=>Number($(id).value);
+const isGood=id=>$(id).value!==""&&$(id).checkValidity();
+const allValid=()=>isGood("width")&&isGood("depth")&&(mode!=="access"||(isGood("areaw")&&isGood("areap")));
+const labels={rec:"Recreation and storage",guest:"Guest room and recreation",two:"Two bedrooms and recreation"};
+function showStep(n){
+ if(n>1&&(!isGood("width")||!isGood("depth"))){(!isGood("width")?$("width"):$("depth")).reportValidity();return;}
+ if(n===3&&!allValid()){showStep(2);(!isGood("areaw")?$("areaw"):$("areap")).reportValidity();return;}
+ step=n;document.querySelectorAll(".step").forEach((x,i)=>x.hidden=i!==step-1);
+ document.querySelectorAll("[data-step]").forEach(x=>{const a=Number(x.dataset.step)===step;x.classList.toggle("active",a);if(a)x.setAttribute("aria-current","step");else x.removeAttribute("aria-current")});render();
+}
+function setMode(m){mode=m;for(const id of ["finish","access"]){$(id).classList.toggle("selected",id===m);$(id).setAttribute("aria-pressed",String(id===m))}$("finishFields").hidden=m!=="finish";$("accessFields").hidden=m!=="access";render()}
+const layoutEditor=URBNLayout.mount(document.getElementById('layoutEditor'),{"key": "urbn-layout-reno-public", "roadmap": ["Field-measured basement dimensions and existing stairs/mechanical zones", "Editable room names, doors, windows and egress review checklist", "Jurisdiction-specific permit guidance and reusable saved project briefs"]});
+function render(){
+ const valid=allValid();layoutEditor.setSize(valid?value("width"):0,valid?value("depth"):0);const a=valid?value("width")*value("depth"):null,aw=valid?value("areaw")*value("areap"):null;
+ $("area").textContent=a===null?"—":sf(a);$("summaryArea").textContent=a===null?"—":sf(a);
+ $("dims").textContent=valid?value("width")+" ft × "+value("depth")+" ft":"Enter valid dimensions";
+ $("drawingTitle").textContent=mode==="finish"?"Basement finish":"Exterior basement access";
+ $("summaryMode").textContent=$("drawingTitle").textContent;
+ const prog=$("program").value;
+ $("bed").hidden=mode==="access"||prog==="rec";$("bed").textContent=prog==="two"?"BEDROOM 1":"GUEST ROOM";$("bed2").hidden=mode==="access"||prog!=="two";$("bathRoom").hidden=mode==="access"||!$("bath").checked;
+ document.querySelector(".room.rec").textContent=mode==="access"?"EXISTING BASEMENT":"RECREATION";document.querySelector(".room.mech").hidden=mode==="access";
+ $("well").hidden=mode!=="access";$("well").textContent=valid?value("areaw")+" × "+value("areap")+" ft AREAWAY":"AREAWAY";
+ $("planbox").className="planbox "+(mode==="access"?$("wall").value.split(" ")[0].toLowerCase():"");
+ $("metricLabel").textContent=mode==="finish"?"Gross rectangular area":"Areaway rectangular footprint";
+ $("metricValue").textContent=valid?sf(mode==="finish"?a:aw):"—";
+ const review=mode==="finish"?["Existing room, structural and utility locations","Ceiling height, sleeping-room escape openings and ventilation","Permit and inspection requirements"]:["Actual foundation and opening location","Grade, drainage, boundary clearance and utilities","Structural, stair, landing and permit requirements"];
+ $("checklist").replaceChildren(...review.map(x=>{const li=document.createElement("li");li.textContent=x;return li}));
+ $("brief").disabled=!valid;
+}
+function download(name,txt){const u=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+document.querySelectorAll("[data-step],[data-next]").forEach(x=>x.addEventListener("click",()=>showStep(Number(x.dataset.step||x.dataset.next))));
+document.querySelectorAll("[data-width]").forEach(x=>x.addEventListener("click",()=>{$("width").value=x.dataset.width;$("depth").value=x.dataset.depth;document.querySelectorAll("[data-width]").forEach(y=>{y.classList.toggle("selected",x===y);y.setAttribute("aria-pressed",String(x===y))});render()}));
+$("finish").onclick=()=>setMode("finish");$("access").onclick=()=>setMode("access");
+for(const id of ["width","depth","program","bath","areaw","areap","wall"])$(id).addEventListener("input",()=>{if(id==="width"||id==="depth")document.querySelectorAll("[data-width]").forEach(y=>{const match=Number(y.dataset.width)===value("width")&&Number(y.dataset.depth)===value("depth");y.classList.toggle("selected",match);y.setAttribute("aria-pressed",String(match))});render()});
+$("brief").onclick=()=>{if(!allValid())return;let text="URBNinfill Reno | Public demo\nIllustrative example only. Not construction or permit documentation.\n\nExample dimensions: "+value("width")+" x "+value("depth")+" ft\nGross rectangle: "+sf(value("width")*value("depth"))+"\nProject: "+$("drawingTitle").textContent+"\n";text+=mode==="finish"?"Program: "+labels[$("program").value]+"\nBathroom: "+($("bath").checked?"Yes":"No"):"Areaway: "+value("areaw")+" x "+value("areap")+" ft, "+$("wall").value+"\nFootprint: "+sf(value("areaw")*value("areap"));text+="\n\nReview topics:\n"+[...$("checklist").children].map(x=>"- "+x.textContent).join("\n");download("URBNinfill_Reno_Example_Brief.txt",text)};
+$("feedbackDownload").onclick=()=>{if(!$("feedback").value.trim()){$("feedback").focus();return}download("URBNinfill_Reno_Demo_Feedback.txt","URBNinfill Reno | Public demo feedback\nRole: "+$("role").value+"\nRating: "+$("rating").value+"\nProject: "+mode+"\n\n"+$("feedback").value.trim())};
+render();
