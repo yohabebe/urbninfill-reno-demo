@@ -10,3 +10,6 @@ A deliberately limited, static, illustrative experience for feedback from reside
 This is not a measured drawing, site-specific feasibility report, code-compliance evaluation or permit/construction document. The full private alpha is not included.
 
 Copyright URBNinfill LLC. No open-source license granted.
+
+## Layout release · 2026-12-23
+Add/remove/drag vertical and horizontal dividers with live gross areas and a downloadable schematic layout. Next sprint priorities are displayed in the tool. Fictional geometry only; no private engine or records.

@@ -15,8 +15,9 @@ function showStep(n){
  document.querySelectorAll("[data-step]").forEach(x=>{const a=Number(x.dataset.step)===step;x.classList.toggle("active",a);if(a)x.setAttribute("aria-current","step");else x.removeAttribute("aria-current")});render();
 }
 function setMode(m){mode=m;for(const id of ["finish","access"]){$(id).classList.toggle("selected",id===m);$(id).setAttribute("aria-pressed",String(id===m))}$("finishFields").hidden=m!=="finish";$("accessFields").hidden=m!=="access";render()}
+const layoutEditor=URBNLayout.mount(document.getElementById('layoutEditor'),{"key": "urbn-layout-reno-public", "roadmap": ["Field-measured basement dimensions and existing stairs/mechanical zones", "Editable room names, doors, windows and egress review checklist", "Jurisdiction-specific permit guidance and reusable saved project briefs"]});
 function render(){
- const valid=allValid(),a=valid?value("width")*value("depth"):null,aw=valid?value("areaw")*value("areap"):null;
+ const valid=allValid();layoutEditor.setSize(valid?value("width"):0,valid?value("depth"):0);const a=valid?value("width")*value("depth"):null,aw=valid?value("areaw")*value("areap"):null;
  $("area").textContent=a===null?"—":sf(a);$("summaryArea").textContent=a===null?"—":sf(a);
  $("dims").textContent=valid?value("width")+" ft × "+value("depth")+" ft":"Enter valid dimensions";
  $("drawingTitle").textContent=mode==="finish"?"Basement finish":"Exterior basement access";
